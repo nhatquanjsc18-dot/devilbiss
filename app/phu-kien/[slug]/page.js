@@ -8,8 +8,9 @@ export function generateStaticParams() {
   return accessories.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }) {
-  const item = accessories.find((p) => p.slug === params.slug);
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const item = accessories.find((p) => p.slug === slug);
   if (!item) return {};
   return {
     title: item.title,
@@ -17,8 +18,9 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function AccessoryDetailPage({ params }) {
-  const index = accessories.findIndex((p) => p.slug === params.slug);
+export default async function AccessoryDetailPage({ params }) {
+  const { slug } = await params;
+  const index = accessories.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
 
   const item = accessories[index];
