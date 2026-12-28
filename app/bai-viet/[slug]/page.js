@@ -8,8 +8,9 @@ export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }) {
-  const item = products.find((p) => p.slug === params.slug);
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const item = products.find((p) => p.slug === slug);
   if (!item) return {};
   return {
     title: item.title,
@@ -17,8 +18,9 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function ProductDetailPage({ params }) {
-  const index = products.findIndex((p) => p.slug === params.slug);
+export default async function ProductDetailPage({ params }) {
+  const { slug } = await params;
+  const index = products.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
 
   const item = products[index];
